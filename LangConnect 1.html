@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LangConnect - Conecta con hablantes nativos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #4bb543;
+            --warning: #ffcc00;
+            --danger: #dc3545;
+            --premium: #ffd700;
+            --audio: #7209b7;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-premium {
+            background: linear-gradient(135deg, var(--premium), #ffaa00);
+            color: var(--dark);
+            font-weight: 700;
+        }
+        
+        .btn-audio {
+            background: var(--audio);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+            opacity: 0.2;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 50px;
+            padding: 10px;
+            display: flex;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .search-box button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* Features */
+        .features {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card.audio-feature::before {
+            content: 'GRATIS';
+            position: absolute;
+            top: 15px;
+            left: -30px;
+            background: var(--audio);
+            color: white;
+            padding: 5px 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transform: rotate(-45deg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .feature-card.premium-feature::after {
+            content: 'PREMIUM';
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--premium);
+            color: var(--dark);
+            padding: 5px 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transform: rotate(45deg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+        }
+        
+        .audio-feature .feature-icon {
+            background: var(--audio);
+        }
+        
+        .premium-feature .feature-icon {
+            background: linear-gradient(135deg, var(--premium), #ffaa00);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        /* Languages */
+        .languages {
+            padding: 80px 0;
+            background: #f5f7fb;
+        }
+        
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .language-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .language-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary);
+        }
+        
+        .language-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .language-flag {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .language-card h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        /* How it works */
+        .how-it-works {
+            padding: 80px 0;
+            background: white;
+        }
+        
+        .steps {
+            display: flex;
+            justify-content: space-between;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: var(--primary);
+            z-index: 1;
+        }
+        
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            border: 5px solid white;
+        }
+        
+        .step h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        /* Audio Demo Section */
+        .audio-demo {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--audio), #560bad);
+            color: white;
+            text-align: center;
+        }
+        
+        .audio-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .audio-visualizer {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            height: 100px;
+            margin: 30px 0;
+            gap: 5px;
+        }
+        
+        .audio-bar {
+            width: 8px;
+            background: white;
+            border-radius: 4px;
+            animation: audioWave 1.5s ease-in-out infinite;
+            animation-delay: calc(var(--i) * 0.1s);
+        }
+        
+        @keyframes audioWave {
+            0%, 100% { height: 20px; }
+            50% { height: 60px; }
+        }
+        
+        .audio-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .audio-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            color: var(--audio);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .audio-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Premium Section */
+        .premium-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            text-align: center;
+        }
+        
+        .premium-badge {
+            display: inline-block;
+            background: var(--premium);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .audio-badge {
+            display: inline-block;
+            background: var(--audio);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .premium-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .premium-feature-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .premium-feature-item i {
+            font-size: 2.5rem;
+            color: var(--premium);
+            margin-bottom: 15px;
+        }
+        
+        .audio-feature-item i {
+            color: var(--audio);
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            color: var(--dark);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card.popular {
+            transform: scale(1.05);
+            border: 2px solid var(--premium);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--premium);
+            color: var(--dark);
+            padding: 5px 40px;
+            font-weight: 700;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+        }
+        
+        .audio-badge-pricing {
+            position: absolute;
+            top: 20px;
+            left: -30px;
+            background: var(--audio);
+            color: white;
+            padding: 5px 40px;
+            font-weight: 700;
+            transform: rotate(-45deg);
+            font-size: 0.8rem;
+        }
+        
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 20px 0;
+            color: var(--primary);
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 25px 0;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .pricing-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        .pricing-features li.disabled {
+            color: #999;
+        }
+        
+        .pricing-features li.disabled::before {
+            content: '✗';
+            color: #ccc;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: #f5f7fb;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 5rem;
+            color: rgba(0, 0, 0, 0.05);
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-content {
+            margin-bottom: 20px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            overflow: hidden;
+        }
+        
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            color: var(--secondary);
+        }
+        
+        .author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* CTA */
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1533750349088-cd871a92f312?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column a:hover {
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--premium);
+            margin-bottom: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .steps {
+                flex-direction: column;
+                gap: 40px;
+            }
+            
+            .steps::before {
+                display: none;
+            }
+            
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-language"></i>
+                    <span>LangConnect</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#como-funciona">Cómo funciona</a></li>
+                        <li><a href="#audio">Chat de Audio</a></li>
+                        <li><a href="#premium">Premium</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="loginBtn">Iniciar Sesión</button>
+                    <button class="btn btn-primary" id="registerBtn">Registrarse</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Conecta con hablantes nativos alrededor del mundo</h1>
+                <p>Practica idiomas con personas reales, mejora tu fluidez y haz amigos internacionales en LangConnect.</p>
+                <div class="search-box">
+                    <input type="text" placeholder="¿Qué idioma quieres practicar?">
+                    <button>Buscar compañeros</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Características principales</h2>
+                <p>Descubre por qué LangConnect es la plataforma preferida para intercambios de idiomas</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Chat de texto</h3>
+                    <p>Conversa instantáneamente con hablantes nativos mediante mensajes de texto.</p>
+                </div>
+                <div class="feature-card audio-feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-microphone-alt"></i>
+                    </div>
+                    <h3>Chat de audio</h3>
+                    <p>Comunicación por voz en tiempo real. ¡Totalmente gratis para todos los usuarios!</p>
+                </div>
+                <div class="feature-card premium-feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Videollamadas</h3>
+                    <p>Comunicación face-to-face con hablantes nativos. Solo para usuarios premium.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Audio Demo Section -->
+    <section class="audio-demo" id="audio">
+        <div class="container">
+            <div class="section-title">
+                <span class="audio-badge">NUEVO</span>
+                <h2 style="color: white;">Chat de Audio Gratuito</h2>
+                <p style="color: #ddd;">Practica tu pronunciación y comprensión auditiva con nuestra función de audio en tiempo real</p>
+            </div>
+            
+            <div class="audio-container">
+                <h3>Simulación de Llamada de Audio</h3>
+                <p>Conecta con hablantes nativos y mejora tu fluidez conversacional</p>
+                
+                <div class="audio-visualizer">
+                    <div class="audio-bar" style="--i: 0"></div>
+                    <div class="audio-bar" style="--i: 1"></div>
+                    <div class="audio-bar" style="--i: 2"></div>
+                    <div class="audio-bar" style="--i: 3"></div>
+                    <div class="audio-bar" style="--i: 4"></div>
+                    <div class="audio-bar" style="--i: 5"></div>
+                    <div class="audio-bar" style="--i: 6"></div>
+                    <div class="audio-bar" style="--i: 7"></div>
+                    <div class="audio-bar" style="--i: 8"></div>
+                    <div class="audio-bar" style="--i: 9"></div>
+                </div>
+                
+                <div class="audio-controls">
+                    <button class="audio-btn" id="startAudio">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button class="audio-btn" id="muteAudio">
+                        <i class="fas fa-microphone-slash"></i>
+                    </button>
+                    <button class="audio-btn" id="endAudio">
+                        <i class="fas fa-phone-slash"></i>
+                    </button>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 0.9rem;">Tiempo de llamada: <span id="callTimer">00:00</span></p>
+            </div>
+            
+            <div style="margin-top: 40px;">
+                <button class="btn btn-audio">
+                    <i class="fas fa-microphone-alt"></i> Probar Chat de Audio Gratis
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Languages -->
+    <section class="languages" id="idiomas">
+        <div class="container">
+            <div class="section-title">
+                <h2>Idiomas disponibles</h2>
+                <p>Practica y mejora tus habilidades en estos idiomas con hablantes nativos</p>
+            </div>
+            <div class="languages-grid">
+                <div class="language-card">
+                    <div class="language-flag">🇪🇸</div>
+                    <h3>Español</h3>
+                    <p>500+ hablantes nativos</p>
+                </div>
+                <div class="language-card">
+                    <div class="language-flag">🇺🇸</div>
+                    <h3>Inglés</h3>
+                    <p>1200+ hablantes nativos</p>
+                </div>
+                <div class="language-card">
+                    <div class="language-flag">🇫🇷</div>
+                    <h3>Francés</h3>
+                    <p>400+ hablantes nativos</p>
+                </div>
+                <div class="language-card">
+                    <div class="language-flag">🇩🇪</div>
+                    <h3>Alemán</h3>
+                    <p>350+ hablantes nativos</p>
+                </div>
+                <div class="language-card">
+                    <div class="language-flag">🇮🇹</div>
+                    <h3>Italiano</h3>
+                    <p>300+ hablantes nativos</p>
+                </div>
+                <div class="language-card">
+                    <div class="language-flag">🌍</div>
+                    <h3>Y muchos más</h3>
+                    <p>Portugués, japonés, chino, ruso, árabe...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Section -->
+    <section class="premium-section" id="premium">
+        <div class="container">
+            <div class="section-title">
+                <span class="premium-badge">EXCLUSIVO</span>
+                <h2 style="color: white;">Desbloquea Experiencias Premium</h2>
+                <p style="color: #ddd;">Mejora tu aprendizaje con características avanzadas disponibles solo para miembros premium</p>
+            </div>
+            
+            <div class="premium-features">
+                <div class="premium-feature-item audio-feature-item">
+                    <i class="fas fa-microphone-alt"></i>
+                    <h3>Audio Ilimitado</h3>
+                    <p>Chat de voz gratuito para todos los usuarios</p>
+                </div>
+                <div class="premium-feature-item">
+                    <i class="fas fa-video"></i>
+                    <h3>Videollamadas Ilimitadas</h3>
+                    <p>Comunicación face-to-face con hablantes nativos</p>
+                </div>
+                <div class="premium-feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Progreso Avanzado</h3>
+                    <p>Seguimiento detallado de tu evolución</p>
+                </div>
+                <div class="premium-feature-item">
+                    <i class="fas fa-gem"></i>
+                    <h3>Perfil Destacado</h3>
+                    <p>Mayor visibilidad para conectar con más compañeros</p>
+                </div>
+            </div>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="audio-badge-pricing">GRATIS</div>
+                    <h3>Básico</h3>
+                    <div class="price">$0</div>
+                    <ul class="pricing-features">
+                        <li>Chat de texto ilimitado</li>
+                        <li>Chat de audio gratuito</li>
+                        <li>Acceso a la comunidad</li>
+                        <li>3 búsquedas de compañeros por día</li>
+                        <li class="disabled">Videollamadas</li>
+                        <li class="disabled">Recursos premium</li>
+                    </ul>
+                    <button class="btn btn-outline" style="width: 100%;">Plan Actual</button>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <div class="popular-badge">POPULAR</div>
+                    <h3>Premium</h3>
+                    <div class="price">$9.99 <span>/mes</span></div>
+                    <ul class="pricing-features">
+                        <li>Todo lo del plan Básico</li>
+                        <li>Videollamadas ilimitadas</li>
+                        <li>Búsquedas ilimitadas</li>
+                        <li>Recursos de aprendizaje premium</li>
+                        <li>Soporte prioritario</li>
+                    </ul>
+                    <button class="btn btn-premium" style="width: 100%;" id="upgradeBtn">Actualizar a Premium</button>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Anual</h3>
+                    <div class="price">$99 <span>/año</span></div>
+                    <div style="color: var(--success); margin-bottom: 20px;">¡Ahorra 2 meses!</div>
+                    <ul class="pricing-features">
+                        <li>Todo lo del plan Premium</li>
+                        <li>Videollamadas HD</li>
+                        <li>Recursos premium ilimitados</li>
+                        <li>Asesoramiento personalizado</li>
+                        <li>Certificado de progreso</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width: 100%;">Elegir Anual</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="comunidad">
+        <div class="container">
+            <div class="section-title">
+                <h2>Lo que dicen nuestros usuarios</h2>
+                <p>Experiencias reales de personas que han mejorado sus habilidades lingüísticas</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "El chat de audio gratuito es increíble. Puedo practicar mi pronunciación con hablantes nativos sin pagar nada. ¡Es perfecto para estudiantes!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Ana Rodríguez">
+                        </div>
+                        <div class="author-info">
+                            <h4>Ana Rodríguez</h4>
+                            <p>Usuario Básico - Aprendiendo inglés</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "Las videollamadas premium han transformado completamente mi aprendizaje. Poder ver expresiones faciales y lenguaje corporal hace que las conversaciones sean mucho más naturales."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Carlos Sánchez">
+                        </div>
+                        <div class="author-info">
+                            <h4>Carlos Sánchez</h4>
+                            <p>Usuario Premium - Aprendiendo francés</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        "Uso el chat de audio casi todos los días. Es tan fácil conectar con personas de otros países y practicar conversaciones reales. ¡La mejor manera de aprender!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="David Chen">
+                        </div>
+                        <div class="author-info">
+                            <h4>David Chen</h4>
+                            <p>Usuario Básico - Aprendiendo español</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Únete a nuestra comunidad global</h2>
+                <p>Comienza tu viaje lingüístico hoy mismo y conecta con personas de todo el mundo</p>
+                <button class="btn btn-audio" style="margin-right: 15px; font-size: 1.1rem; padding: 15px 30px;">
+                    <i class="fas fa-microphone-alt"></i> Comenzar con Audio Gratis
+                </button>
+                <button class="btn btn-premium" style="font-size: 1.1rem; padding: 15px 30px;" id="ctaPremiumBtn">
+                    <i class="fas fa-crown"></i> Probar Premium 7 Días
+                </button>
+                <p style="margin-top: 15px; font-size: 0.9rem;">Luego $9.99/mes - Cancela cuando quieras</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>LangConnect</h3>
+                    <p>Conectando personas a través de los idiomas desde 2023.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Enlaces rápidos</h3>
+                    <ul>
+                        <li><a href="#">Inicio</a></li>
+                        <li><a href="#">Cómo funciona</a></li>
+                        <li><a href="#">Chat de Audio</a></li>
+                        <li><a href="#">Premium</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Recursos</h3>
+                    <ul>
+                        <li><a href="#">Centro de ayuda</a></li>
+                        <li><a href="#">Guías de aprendizaje</a></li>
+                        <li><a href="#">Consejos para intercambios</a></li>
+                        <li><a href="#">Preguntas frecuentes</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Términos de servicio</a></li>
+                        <li><a href="#">Política de privacidad</a></li>
+                        <li><a href="#">Cookies</a></li>
+                        <li><a href="#">Aviso legal</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 LangConnect. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal para funcionalidad premium -->
+    <div class="modal" id="premiumModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="modal-icon">
+                <i class="fas fa-crown"></i>
+            </div>
+            <h2>Función Premium</h2>
+            <p>Las videollamadas están disponibles exclusivamente para usuarios premium.</p>
+            <p>Actualiza tu cuenta para desbloquear esta y otras características avanzadas.</p>
+            <div style="margin: 30px 0;">
+                <button class="btn btn-premium" style="margin-right: 10px;" id="modalUpgradeBtn">Actualizar a Premium</button>
+                <button class="btn btn-outline" id="modalCancelBtn">Usar Audio Gratis</button>
+            </div>
+            <p style="font-size: 0.9rem; color: #666;">Prueba premium gratis durante 7 días</p>
+        </div>
+    </div>
+
+    <script>
+        // Funcionalidad básica para demostración
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos del DOM
+            const premiumModal = document.getElementById('premiumModal');
+            const closeModal = document.getElementById('closeModal');
+            const upgradeBtn = document.getElementById('upgradeBtn');
+            const ctaPremiumBtn = document.getElementById('ctaPremiumBtn');
+            const modalUpgradeBtn = document.getElementById('modalUpgradeBtn');
+            const modalCancelBtn = document.getElementById('modalCancelBtn');
+            const loginBtn = document.getElementById('loginBtn');
+            const registerBtn = document.getElementById('registerBtn');
+            
+            // Elementos del simulador de audio
+            const startAudioBtn = document.getElementById('startAudio');
+            const muteAudioBtn = document.getElementById('muteAudio');
+            const endAudioBtn = document.getElementById('endAudio');
+            const callTimer = document.getElementById('callTimer');
+            
+            let callActive = false;
+            let callTime = 0;
+            let callInterval;
+            
+            // Simulador de llamada de audio
+            if (startAudioBtn) {
+                startAudioBtn.addEventListener('click', function() {
+                    if (!callActive) {
+                        callActive = true;
+                        startAudioBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                        startAudioBtn.style.background = '#e74c3c';
+                        
+                        // Iniciar temporizador
+                        callTime = 0;
+                        callInterval = setInterval(function() {
+                            callTime++;
+                            const minutes = Math.floor(callTime / 60);
+                            const seconds = callTime % 60;
+                            callTimer.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                        }, 1000);
+                        
+                        alert('¡Llamada de audio iniciada! Conectando con un hablante nativo...');
+                    } else {
+                        callActive = false;
+                        startAudioBtn.innerHTML = '<i class="fas fa-play"></i>';
+                        startAudioBtn.style.background = 'white';
+                        clearInterval(callInterval);
+                    }
+                });
+            }
+            
+            if (muteAudioBtn) {
+                muteAudioBtn.addEventListener('click', function() {
+                    if (callActive) {
+                        const isMuted = muteAudioBtn.innerHTML.includes('slash');
+                        if (isMuted) {
+                            muteAudioBtn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
+                            muteAudioBtn.style.background = 'white';
+                        } else {
+                            muteAudioBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                            muteAudioBtn.style.background = '#2ecc71';
+                        }
+                    }
+                });
+            }
+            
+            if (endAudioBtn) {
+                endAudioBtn.addEventListener('click', function() {
+                    callActive = false;
+                    startAudioBtn.innerHTML = '<i class="fas fa-play"></i>';
+                    startAudioBtn.style.background = 'white';
+                    muteAudioBtn.innerHTML = '<i class="fas fa-microphone-slash"></i>';
+                    muteAudioBtn.style.background = 'white';
+                    clearInterval(callInterval);
+                    callTimer.textContent = '00:00';
+                    alert('Llamada finalizada. ¡Esperamos que hayas tenido una buena práctica!');
+                });
+            }
+            
+            // Efecto smooth scroll para enlaces de navegación
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Abrir modal premium al hacer clic en funciones premium
+            document.querySelectorAll('.premium-feature, .video-call-btn').forEach(element => {
+                element.addEventListener('click', function() {
+                    premiumModal.style.display = 'flex';
+                });
+            });
+            
+            // Botones para abrir modal premium
+            if (upgradeBtn) upgradeBtn.addEventListener('click', () => premiumModal.style.display = 'flex');
+            if (ctaPremiumBtn) ctaPremiumBtn.addEventListener('click', () => premiumModal.style.display = 'flex');
+            
+            // Cerrar modal
+            if (closeModal) closeModal.addEventListener('click', () => premiumModal.style.display = 'none');
+            if (modalCancelBtn) modalCancelBtn.addEventListener('click', () => premiumModal.style.display = 'none');
+            
+            // Cerrar modal al hacer clic fuera
+            window.addEventListener('click', (e) => {
+                if (e.target === premiumModal) {
+                    premiumModal.style.display = 'none';
+                }
+            });
+            
+            // Botón de actualización en modal
+            if (modalUpgradeBtn) {
+                modalUpgradeBtn.addEventListener('click', function() {
+                    alert('¡Redirigiendo al proceso de actualización premium!');
+                    premiumModal.style.display = 'none';
+                });
+            }
+            
+            // Botones de autenticación
+            if (loginBtn) loginBtn.addEventListener('click', function() {
+                alert('Funcionalidad de inicio de sesión en desarrollo');
+            });
+            
+            if (registerBtn) registerBtn.addEventListener('click', function() {
+                alert('Funcionalidad de registro en desarrollo');
+            });
+            
+            // Simulación de búsqueda
+            const searchButton = document.querySelector('.search-box button');
+            const searchInput = document.querySelector('.search-box input');
+            
+            if (searchButton && searchInput) {
+                searchButton.addEventListener('click', function() {
+                    if(searchInput.value.trim() !== '') {
+                        alert(`Buscando compañeros para practicar: ${searchInput.value}`);
+                    } else {
+                        alert('Por favor, ingresa un idioma para buscar');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
